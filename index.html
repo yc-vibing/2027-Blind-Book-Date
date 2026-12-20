@@ -1,1 +1,1338 @@
-https://script.google.com/macros/s/AKfycbxuy2l9JWizR0WAiKgRBkS8jQM6UF-WDSgld2xsp12LYOtYxvJQF7SoxfGdgd3ozMOg/exec
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#5C1D24" />
+  <title>Chapter I: Alice's Adventures in Wonderland｜2027 Blind Book Date</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --burgundy: #5C1D24;
+      --burgundy-dark: #431318;
+      --burgundy-soft: rgba(92, 29, 36, 0.08);
+      --paper: #F4ECD8;
+      --paper-light: #FAF5E8;
+      --paper-deep: #E8DCC0;
+      --ink: #2C221E;
+      --ink-muted: #66564E;
+      --border: rgba(92, 29, 36, 0.24);
+      --border-strong: rgba(92, 29, 36, 0.55);
+      --error: #9B1C1C;
+      --error-bg: rgba(155, 28, 28, 0.07);
+      --radius: 10px;
+      --font-serif: "Cormorant Garamond", "Noto Serif TC", Georgia, "Times New Roman", serif;
+      --font-body: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 細緻紙張質感背景 */
+    body {
+      background-image:
+        radial-gradient(rgba(92, 29, 36, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(44, 34, 30, 0.025) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 520px;
+      position: relative;
+    }
+
+    /* 雙線外框：復古書頁儀式感 */
+    .editorial-frame {
+      background-color: var(--paper-light);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow:
+        0 10px 30px rgba(44, 34, 30, 0.09),
+        0 2px 6px rgba(92, 29, 36, 0.06);
+    }
+
+    .editorial-inner {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 20px 30px;
+    }
+
+    @media (min-width: 480px) {
+      .editorial-inner {
+        padding: 36px 32px 38px;
+      }
+    }
+
+    /* 頁首標題 */
+    .masthead {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .masthead-eyebrow {
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+
+    .masthead-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 6vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--burgundy);
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+
+    .masthead-sub {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 10px 0 0;
+      letter-spacing: 0.06em;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px auto 0;
+      color: var(--burgundy);
+      opacity: 0.65;
+      max-width: 220px;
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--burgundy);
+      opacity: 0.4;
+    }
+
+    .ornament-diamond {
+      font-size: 0.62rem;
+      line-height: 1;
+    }
+
+    /* 視圖切換控制 */
+    .view {
+      display: none;
+      animation: fadeLift 0.28s ease;
+    }
+
+    .view.is-active {
+      display: block;
+    }
+
+    @keyframes fadeLift {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 首頁入口卡片 */
+    .home-intro {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin: 0 0 22px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .choice-card {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .choice-card:hover,
+    .choice-card:focus-visible {
+      background-color: #EFE4CA;
+      box-shadow: 0 4px 14px rgba(92, 29, 36, 0.12);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .choice-card:active {
+      transform: translateY(0);
+    }
+
+    .choice-card--primary {
+      background-color: var(--burgundy);
+      color: var(--paper);
+      border-color: var(--burgundy-dark);
+    }
+
+    .choice-card--primary:hover,
+    .choice-card--primary:focus-visible {
+      background-color: var(--burgundy-dark);
+    }
+
+    .choice-card--primary .choice-desc {
+      color: rgba(244, 236, 216, 0.84);
+    }
+
+    .choice-card--primary .choice-eyebrow {
+      color: rgba(244, 236, 216, 0.72);
+    }
+
+    .choice-card--primary .choice-arrow {
+      color: var(--paper);
+      border-color: rgba(244, 236, 216, 0.35);
+    }
+
+    .choice-eyebrow {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 3px;
+    }
+
+    .choice-title {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .choice-desc {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .choice-arrow {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      color: var(--burgundy);
+    }
+
+    .privacy-note {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* 表單頂部切換列 */
+    .form-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-back {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--burgundy);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 40px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background-color: var(--paper-deep);
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 34px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .mode-tab.is-active {
+      background-color: var(--burgundy);
+      color: var(--paper);
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .section-header p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* 表單欄位樣式（font-size: 16px 避免 iOS / IG 自動放大） */
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .req-mark {
+      color: var(--burgundy);
+      margin-left: 3px;
+    }
+
+    .field-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin: -2px 0 8px;
+      line-height: 1.48;
+    }
+
+    .callout-notice {
+      background-color: var(--burgundy-soft);
+      border-left: 3px solid var(--burgundy);
+      padding: 9px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--burgundy-dark);
+      margin: 0 0 9px;
+      line-height: 1.48;
+    }
+
+    .control {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--ink);
+      background-color: #FFFDF8;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .control::placeholder {
+      color: #9C8E84;
+    }
+
+    .control:focus {
+      outline: none;
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(92, 29, 36, 0.14);
+    }
+
+    .control.is-invalid {
+      border-color: var(--error);
+      background-color: var(--error-bg);
+    }
+
+    select.control {
+      padding-right: 40px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235C1D24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+    }
+
+    textarea.control {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .field-error {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--error);
+      font-weight: 500;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    .typo-hint {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--burgundy);
+    }
+
+    .typo-hint.is-visible {
+      display: block;
+    }
+
+    .typo-hint button {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: inherit;
+      color: var(--burgundy);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* 系統錯誤提示框 */
+    .form-alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background-color: var(--error-bg);
+      border: 1px solid rgba(155, 28, 28, 0.35);
+      color: var(--error);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .form-alert.is-visible {
+      display: block;
+    }
+
+    /* 送出按鈕 */
+    .btn-submit {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 8px;
+      padding: 12px 20px;
+      border: 1px solid var(--burgundy-dark);
+      border-radius: 8px;
+      background-color: var(--burgundy);
+      color: var(--paper);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.16s ease, opacity 0.16s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background-color: var(--burgundy-dark);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 10px;
+      padding: 10px 18px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background-color: transparent;
+      color: var(--burgundy);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--burgundy-soft);
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(244, 236, 216, 0.35);
+      border-top-color: var(--paper);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* 成功頁 */
+    .success-panel {
+      text-align: center;
+      padding: 10px 6px 4px;
+    }
+
+    .rabbit-wrap {
+      width: 132px;
+      height: 112px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rabbit-svg {
+      width: 100%;
+      height: 100%;
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .success-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin: 0 0 8px;
+    }
+
+    .success-badge {
+      display: inline-block;
+      margin: 6px 0 14px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background-color: var(--paper-deep);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--burgundy);
+    }
+
+    .success-desc {
+      font-size: 0.92rem;
+      color: var(--ink);
+      margin: 0 auto 22px;
+      max-width: 360px;
+      line-height: 1.68;
+    }
+
+    .site-footer {
+      margin-top: 18px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="editorial-frame">
+      <div class="editorial-inner">
+        <!-- 共通頁首 -->
+        <header class="masthead">
+          <p class="masthead-eyebrow">Blind Book Date · 2027</p>
+          <h1 class="masthead-title">Chapter I:<br />Alice's Adventures in Wonderland</h1>
+          <p class="masthead-sub">Blind Book Date｜匿名登記</p>
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="ornament-diamond">◆</span>
+          </div>
+        </header>
+
+        <!-- 首頁：雙模式入口卡片 -->
+        <section id="view-home" class="view is-active" aria-label="活動入口選擇">
+          <p class="home-intro">請選擇你目前的進度</p>
+
+          <div class="choice-grid">
+            <button type="button" id="btn-enter-arrival" class="choice-card choice-card--primary">
+              <span>
+                <span class="choice-eyebrow">Mode A · Check-In</span>
+                <span class="choice-title">Arrival</span>
+                <span class="choice-desc">抵達登記｜我帶來的書</span>
+              </span>
+              <span class="choice-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" id="btn-enter-return" class="choice-card">
+              <span>
+                <span class="choice-eyebrow">Mode B · Check out</span>
+                <span class="choice-title">Return</span>
+                <span class="choice-desc">讀後回饋｜我拿到的書</span>
+              </span>
+              <span class="choice-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <p class="privacy-note">本系統僅供單向登記，Email 不會公開顯示給其他參加者</p>
+        </section>
+
+        <!-- 模式 A：Arrival 抵達登記 -->
+        <section id="view-arrival" class="view" aria-label="Arrival 抵達登記表單">
+          <div class="form-nav">
+            <button type="button" class="btn-back" data-nav="home">← 返回首頁</button>
+            <div class="mode-switch" role="tablist" aria-label="切換表單模式">
+              <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-nav="arrival">Arrival</button>
+              <button type="button" class="mode-tab" role="tab" aria-selected="false" data-nav="return">Return</button>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2>Arrival · 抵達登記</h2>
+            <p>登記你帶來的盲書，活動結束後我們會把對方的讀後回饋寄至你的 Email</p>
+          </div>
+
+          <div id="alert-arrival" class="form-alert" role="alert"></div>
+
+          <form id="form-arrival" novalidate>
+            <div class="field">
+              <label class="field-label" for="arrival-email">Email<span class="req-mark">*</span></label>
+              <span class="field-sub">僅供主辦方寄送讀後回饋通知使用，不對外顯示</span>
+              <input
+                type="email"
+                id="arrival-email"
+                name="email"
+                class="control"
+                inputmode="email"
+                autocomplete="email"
+                placeholder="name@gmail.com"
+                required
+              />
+              <div id="hint-arrival-email" class="typo-hint"></div>
+              <div id="err-arrival-email" class="field-error"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="arrival-penname">筆名<span class="req-mark">*</span></label>
+              <span class="field-sub">作為匿名代號</span>
+              <input
+                type="text"
+                id="arrival-penname"
+                name="penName"
+                class="control"
+                maxlength="60"
+                placeholder="ex.台北猛獸"
+                required
+              />
+              <div id="err-arrival-penname" class="field-error"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="arrival-bookplate">我進場拿的藏書票編號<span class="req-mark">*</span></label>
+              <p class="callout-notice">請將此編號的藏書票用無痕貼貼在盲書包裝外側</p>
+              <select id="arrival-bookplate" name="bookplateId" class="control" required>
+                <option value="">— 請選擇藏書票編號 —</option>
+              </select>
+              <div id="err-arrival-bookplate" class="field-error"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="arrival-title">書名<span class="req-mark">*</span></label>
+              <input
+                type="text"
+                id="arrival-title"
+                name="bookTitle"
+                class="control"
+                maxlength="120"
+                placeholder="請輸入完整書名"
+                required
+              />
+              <div id="err-arrival-title" class="field-error"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="arrival-author">作者<span class="req-mark">*</span></label>
+              <input
+                type="text"
+                id="arrival-author"
+                name="author"
+                class="control"
+                maxlength="100"
+                placeholder="請輸入作者姓名"
+                required
+              />
+              <div id="err-arrival-author" class="field-error"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="arrival-reason">推薦理由與想對下一位讀者說的話<span class="req-mark">*</span></label>
+              <span class="field-sub">內容可同盲書包裝上的線索文字，對方會透過gmail收到這段文字~</span>
+              <textarea
+                id="arrival-reason"
+                name="message"
+                class="control"
+                maxlength="2000"
+                placeholder="寫下你為什麼選擇這本書，以及想留給下一位讀者的話…"
+                required
+              ></textarea>
+              <div id="err-arrival-reason" class="field-error"></div>
+            </div>
+
+            <button type="submit" id="btn-submit-arrival" class="btn-submit">送出登記</button>
+          </form>
+        </section>
+
+        <!-- 模式 B：Return 讀後回饋 -->
+        <section id="view-return" class="view" aria-label="Return 讀後回饋表單">
+          <div class="form-nav">
+            <button type="button" class="btn-back" data-nav="home">← 返回首頁</button>
+            <div class="mode-switch" role="tablist" aria-label="切換表單模式">
+              <button type="button" class="mode-tab" role="tab" aria-selected="false" data-nav="arrival">Arrival</button>
+              <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-nav="return">Return</button>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2>Return · 讀後回饋</h2>
+            <p>寫下你的感想，主辦方會透過藏書票編號將這封匿名信轉寄給原主人</p>
+          </div>
+
+          <div id="alert-return" class="form-alert" role="alert"></div>
+
+          <form id="form-return" novalidate>
+            <div class="field">
+              <label class="field-label" for="return-bookplate">書本上的藏書票編號<span class="req-mark">*</span></label>
+              <p class="callout-notice">請查看你拿到的這本書，外包裝用無痕貼貼上的藏書票編號</p>
+              <select id="return-bookplate" name="bookplateId" class="control" required>
+                <option value="">— 請選擇藏書票編號 —</option>
+              </select>
+              <div id="err-return-bookplate" class="field-error"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="return-title">書名<span class="req-mark">*</span></label>
+              <span class="field-sub">雙重確認用，確保你的心得寄給正確的原主人</span>
+              <input
+                type="text"
+                id="return-title"
+                name="bookTitle"
+                class="control"
+                maxlength="120"
+                placeholder="拆封後拿到的完整書名"
+                required
+              />
+              <div id="err-return-title" class="field-error"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="return-author">作者<span class="req-mark">*</span></label>
+              <span class="field-sub">雙重確認用。</span>
+              <input
+                type="text"
+                id="return-author"
+                name="author"
+                class="control"
+                maxlength="100"
+                placeholder="拆封後拿到的書之作者"
+                required
+              />
+              <div id="err-return-author" class="field-error"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="return-feedback">讀後心得／想對原主人說的話<span class="req-mark">*</span></label>
+              <textarea
+                id="return-feedback"
+                name="message"
+                class="control"
+                maxlength="3000"
+                placeholder="拆封瞬間的想法、讀後的感受，或想對這本書原主人說的任何話…"
+                required
+              ></textarea>
+              <div id="err-return-feedback" class="field-error"></div>
+            </div>
+
+            <button type="submit" id="btn-submit-return" class="btn-submit">送出回饋</button>
+          </form>
+        </section>
+
+        <!-- 送出成功畫面（含簡約小兔子線條插圖） -->
+        <section id="view-success" class="view" aria-live="polite">
+          <div class="success-panel">
+            <div class="rabbit-wrap" aria-hidden="true">
+              <svg class="rabbit-svg" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- 星芒裝飾 -->
+                <path d="M108 26 L109.5 30.5 L114 32 L109.5 33.5 L108 38 L106.5 33.5 L102 32 L106.5 30.5 Z" fill="#5C1D24" opacity="0.55" />
+                <circle cx="34" cy="40" r="1.8" fill="#5C1D24" opacity="0.45" />
+                <circle cx="118" cy="48" r="1.4" fill="#5C1D24" opacity="0.35" />
+
+                <!-- 尾巴 -->
+                <circle cx="34" cy="85" r="7.5" fill="#F4ECD8" stroke="#5C1D24" stroke-width="2" />
+
+                <!-- 身體 -->
+                <path
+                  d="M42 96 C36 86, 38 69, 53 62 C64 57, 74 58, 82 65 C89 72, 91 84, 86 96 Z"
+                  fill="#F4ECD8"
+                  stroke="#5C1D24"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+
+                <!-- 後耳 -->
+                <path
+                  d="M78 44 C73 31, 66 19, 69 14 C72 9, 80 18, 83 38"
+                  fill="#F4ECD8"
+                  stroke="#5C1D24"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <!-- 前耳 -->
+                <path
+                  d="M84 42 C82 28, 79 14, 84 11 C89 8, 94 21, 91 41"
+                  fill="#F4ECD8"
+                  stroke="#5C1D24"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M86 35 C85 26, 84 19, 86 17 C88 16, 90 23, 89 34"
+                  stroke="#5C1D24"
+                  stroke-width="1.2"
+                  stroke-linecap="round"
+                  opacity="0.55"
+                />
+
+                <!-- 頭部 -->
+                <path
+                  d="M74 56 C73 45, 81 38, 91 40 C99 42, 104 49, 102 57 C100 63, 91 66, 82 64"
+                  fill="#F4ECD8"
+                  stroke="#5C1D24"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <!-- 眼睛與鼻子 -->
+                <circle cx="91" cy="50" r="2" fill="#5C1D24" />
+                <path d="M101 55 Q99 57.5 97 56" stroke="#5C1D24" stroke-width="1.5" stroke-linecap="round" />
+
+                <!-- 小前腳 -->
+                <path
+                  d="M80 79 C80 86, 81 92, 86 96 L94 96 C94 92, 89 91, 86 91"
+                  fill="#F4ECD8"
+                  stroke="#5C1D24"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <!-- 地面細線 -->
+                <line x1="20" y1="96" x2="120" y2="96" stroke="#5C1D24" stroke-width="1.6" stroke-linecap="round" opacity="0.65" />
+                <line x1="38" y1="103" x2="102" y2="103" stroke="#5C1D24" stroke-width="1" stroke-linecap="round" opacity="0.28" />
+              </svg>
+            </div>
+
+            <h2 id="success-title" class="success-title">已完成登記</h2>
+            <div id="success-badge-id" class="success-badge">27-01</div>
+            <p id="success-note" class="success-desc"></p>
+
+            <button type="button" id="btn-success-home" class="btn-submit">返回首頁</button>
+            <button type="button" id="btn-success-switch" class="btn-secondary">填寫下一筆紀錄</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">Chapter I · Down the Rabbit Hole</footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 【重要】請將下方引號內替換為你的 Google Apps Script 網頁應用程式部署網址（/exec 結尾）
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxuy2l9JWizR0WAiKgRBkS8jQM6UF-WDSgld2xsp12LYOtYxvJQF7SoxfGdgd3ozMOg/exec";
+
+    (function () {
+      const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const BOOKPLATE_REGEX = /^27-(0[1-9]|[1-3]\d|4[0-8])$/;
+      const DOMAIN_TYPOS = {
+        "gamil.com": "gmail.com",
+        "gmial.com": "gmail.com",
+        "gmai.com": "gmail.com",
+        "gmal.com": "gmail.com",
+        "gmail.co": "gmail.com",
+        "gmail.con": "gmail.com",
+        "hotmial.com": "hotmail.com",
+        "yaho.com": "yahoo.com",
+        "yahho.com": "yahoo.com"
+      };
+
+      let isSubmitting = false;
+      let lastMode = "arrival";
+
+      // DOM 快取
+      const views = {
+        home: document.getElementById("view-home"),
+        arrival: document.getElementById("view-arrival"),
+        return: document.getElementById("view-return"),
+        success: document.getElementById("view-success")
+      };
+
+      const arrivalForm = document.getElementById("form-arrival");
+      const returnForm = document.getElementById("form-return");
+      const arrivalAlert = document.getElementById("alert-arrival");
+      const returnAlert = document.getElementById("alert-return");
+      const arrivalSubmitBtn = document.getElementById("btn-submit-arrival");
+      const returnSubmitBtn = document.getElementById("btn-submit-return");
+      const arrivalEmailInput = document.getElementById("arrival-email");
+      const arrivalEmailHint = document.getElementById("hint-arrival-email");
+
+      // 動態產生 27-01 至 27-48 藏書票編號下拉選單
+      function populateBookplateSelect(selectId) {
+        const selectEl = document.getElementById(selectId);
+        const fragment = document.createDocumentFragment();
+        for (let i = 1; i <= 48; i++) {
+          const code = "27-" + String(i).padStart(2, "0");
+          const opt = document.createElement("option");
+          opt.value = code;
+          opt.textContent = code;
+          fragment.appendChild(opt);
+        }
+        selectEl.appendChild(fragment);
+      }
+
+      populateBookplateSelect("arrival-bookplate");
+      populateBookplateSelect("return-bookplate");
+
+      // 切換視圖
+      function showView(name, updateHash = true) {
+        Object.keys(views).forEach((key) => {
+          views[key].classList.toggle("is-active", key === name);
+        });
+
+        clearAlert(arrivalAlert);
+        clearAlert(returnAlert);
+
+        if (updateHash && name !== "success") {
+          const targetHash = name === "home" ? "" : "#" + name;
+          if (window.location.hash !== targetHash) {
+            history.replaceState(null, "", targetHash || window.location.pathname + window.location.search);
+          }
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // 錯誤與提示輔助
+      function setFieldError(inputEl, errorEl, message) {
+        inputEl.classList.add("is-invalid");
+        errorEl.textContent = message;
+        errorEl.classList.add("is-visible");
+      }
+
+      function clearFieldError(inputEl, errorEl) {
+        inputEl.classList.remove("is-invalid");
+        errorEl.textContent = "";
+        errorEl.classList.remove("is-visible");
+      }
+
+      function showAlert(alertEl, message) {
+        alertEl.textContent = message;
+        alertEl.classList.add("is-visible");
+      }
+
+      function clearAlert(alertEl) {
+        alertEl.textContent = "";
+        alertEl.classList.remove("is-visible");
+      }
+
+      function setButtonSending(btn, sending, defaultText) {
+        btn.disabled = sending;
+        if (sending) {
+          btn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Sending</span>';
+        } else {
+          btn.textContent = defaultText;
+        }
+      }
+
+      // Email 常見網域錯字友善提示（不阻擋送出）
+      function checkEmailTypo() {
+        const val = arrivalEmailInput.value.trim();
+        const atIndex = val.lastIndexOf("@");
+        arrivalEmailHint.textContent = "";
+        arrivalEmailHint.classList.remove("is-visible");
+
+        if (atIndex === -1) return;
+        const localPart = val.slice(0, atIndex);
+        const domain = val.slice(atIndex + 1).toLowerCase();
+        const suggested = DOMAIN_TYPOS[domain];
+        if (!suggested || !localPart) return;
+
+        const fixedEmail = localPart + "@" + suggested;
+        const label = document.createTextNode("您是要輸入 ");
+        const fixBtn = document.createElement("button");
+        fixBtn.type = "button";
+        fixBtn.textContent = fixedEmail;
+        fixBtn.addEventListener("click", () => {
+          arrivalEmailInput.value = fixedEmail;
+          arrivalEmailHint.classList.remove("is-visible");
+          clearFieldError(arrivalEmailInput, document.getElementById("err-arrival-email"));
+        });
+        const tail = document.createTextNode(" 嗎？");
+
+        arrivalEmailHint.appendChild(label);
+        arrivalEmailHint.appendChild(fixBtn);
+        arrivalEmailHint.appendChild(tail);
+        arrivalEmailHint.classList.add("is-visible");
+      }
+
+      arrivalEmailInput.addEventListener("blur", checkEmailTypo);
+
+      // 即時清除單欄位錯誤狀態
+      document.querySelectorAll(".control").forEach((el) => {
+        const errId = "err-" + el.id;
+        const errEl = document.getElementById(errId);
+        if (!errEl) return;
+        el.addEventListener("input", () => clearFieldError(el, errEl));
+        el.addEventListener("change", () => clearFieldError(el, errEl));
+      });
+
+      // 驗證表單
+      function validateArrival() {
+        const checks = [
+          {
+            id: "arrival-email",
+            test: (v) => v.length > 0 && EMAIL_REGEX.test(v),
+            msg: (v) => (v.length === 0 ? "請填寫 Email。" : "Email 格式似乎有誤，請檢查有無少字或空白。")
+          },
+          {
+            id: "arrival-penname",
+            test: (v) => v.length > 0,
+            msg: () => "請幫自己取一個筆名。"
+          },
+          {
+            id: "arrival-bookplate",
+            test: (v) => BOOKPLATE_REGEX.test(v),
+            msg: () => "請選擇你進場拿的藏書票編號（27-01 至 27-48）。"
+          },
+          {
+            id: "arrival-title",
+            test: (v) => v.length > 0,
+            msg: () => "請填寫書名。"
+          },
+          {
+            id: "arrival-author",
+            test: (v) => v.length > 0,
+            msg: () => "請填寫作者。"
+          },
+          {
+            id: "arrival-reason",
+            test: (v) => v.length > 0,
+            msg: () => "請寫下推薦理由與想對下一位讀者說的話。"
+          }
+        ];
+
+        let firstInvalid = null;
+        checks.forEach((item) => {
+          const el = document.getElementById(item.id);
+          const errEl = document.getElementById("err-" + item.id);
+          const value = el.value.trim();
+          if (!item.test(value)) {
+            setFieldError(el, errEl, item.msg(value));
+            if (!firstInvalid) firstInvalid = el;
+          } else {
+            clearFieldError(el, errEl);
+          }
+        });
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return null;
+        }
+
+        return {
+          mode: "arrival",
+          email: document.getElementById("arrival-email").value.trim(),
+          penName: document.getElementById("arrival-penname").value.trim(),
+          bookplateId: document.getElementById("arrival-bookplate").value.trim(),
+          bookTitle: document.getElementById("arrival-title").value.trim(),
+          author: document.getElementById("arrival-author").value.trim(),
+          message: document.getElementById("arrival-reason").value.trim()
+        };
+      }
+
+      function validateReturn() {
+        const checks = [
+          {
+            id: "return-bookplate",
+            test: (v) => BOOKPLATE_REGEX.test(v),
+            msg: () => "請選擇這本書外包裝貼的藏書票編號（27-01 至 27-48）。"
+          },
+          {
+            id: "return-title",
+            test: (v) => v.length > 0,
+            msg: () => "請填寫拆封後拿到的書名（雙重確認用）。"
+          },
+          {
+            id: "return-author",
+            test: (v) => v.length > 0,
+            msg: () => "請填寫作者（雙重確認用）。"
+          },
+          {
+            id: "return-feedback",
+            test: (v) => v.length > 0,
+            msg: () => "請寫下你的讀後心得或想對原主人說的話。"
+          }
+        ];
+
+        let firstInvalid = null;
+        checks.forEach((item) => {
+          const el = document.getElementById(item.id);
+          const errEl = document.getElementById("err-" + item.id);
+          const value = el.value.trim();
+          if (!item.test(value)) {
+            setFieldError(el, errEl, item.msg(value));
+            if (!firstInvalid) firstInvalid = el;
+          } else {
+            clearFieldError(el, errEl);
+          }
+        });
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return null;
+        }
+
+        return {
+          mode: "return",
+          bookplateId: document.getElementById("return-bookplate").value.trim(),
+          bookTitle: document.getElementById("return-title").value.trim(),
+          author: document.getElementById("return-author").value.trim(),
+          message: document.getElementById("return-feedback").value.trim()
+        };
+      }
+
+      // 單向送出至 Google Apps Script（使用 text/plain 避免 CORS preflight 失敗）
+      async function sendPayload(payload) {
+        if (!SCRIPT_URL || !SCRIPT_URL.startsWith("https://script.google.com/")) {
+          throw new Error("尚未設定有效的 Google Apps Script 部署網址（SCRIPT_URL）。");
+        }
+
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload),
+          redirect: "follow"
+        });
+
+        const rawText = await response.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (err) {
+          throw new Error("伺服器回應格式異常，請確認 Apps Script 部署權限已設為「所有人」。");
+        }
+
+        if (!response.ok || data.status !== "success") {
+          throw new Error(data.message || "寫入失敗，請稍後再試一次。");
+        }
+      }
+
+      // 顯示成功畫面
+      function renderSuccess(mode, bookplateId) {
+        lastMode = mode;
+        const titleEl = document.getElementById("success-title");
+        const badgeEl = document.getElementById("success-badge-id");
+        const noteEl = document.getElementById("success-note");
+        const switchBtn = document.getElementById("btn-success-switch");
+
+        badgeEl.textContent = "藏書票編號 " + bookplateId;
+
+        if (mode === "arrival") {
+          titleEl.textContent = "Have a good one!!";
+          noteEl.textContent =
+            "你的抵達登記已完成！別忘了將「" +
+            bookplateId +
+            "」的藏書票用無痕貼貼在盲書包裝外側。對方的讀後回饋將會透過 Email 匿名轉寄給你！";
+          switchBtn.textContent = "前往 Return 讀後回饋";
+        } else {
+          titleEl.textContent = "已封存你的回信";
+          noteEl.textContent =
+            "謝謝你分享這段文字！";
+          switchBtn.textContent = "再填寫一筆 Return 回饋";
+        }
+
+        showView("success", false);
+      }
+
+      // 綁定 Arrival 提交事件
+      arrivalForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+        clearAlert(arrivalAlert);
+
+        const payload = validateArrival();
+        if (!payload) return;
+
+        isSubmitting = true;
+        setButtonSending(arrivalSubmitBtn, true, "送出登記");
+
+        try {
+          await sendPayload(payload);
+          arrivalForm.reset();
+          arrivalEmailHint.classList.remove("is-visible");
+          renderSuccess("arrival", payload.bookplateId);
+        } catch (err) {
+          showAlert(arrivalAlert, err.message || "連線不穩，請確認網路狀態後再試一次。");
+        } finally {
+          isSubmitting = false;
+          setButtonSending(arrivalSubmitBtn, false, "送出登記");
+        }
+      });
+
+      // 綁定 Return 提交事件
+      returnForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+        clearAlert(returnAlert);
+
+        const payload = validateReturn();
+        if (!payload) return;
+
+        isSubmitting = true;
+        setButtonSending(returnSubmitBtn, true, "送出回饋");
+
+        try {
+          await sendPayload(payload);
+          returnForm.reset();
+          renderSuccess("return", payload.bookplateId);
+        } catch (err) {
+          showAlert(returnAlert, err.message || "連線不穩，請確認網路狀態後再試一次。");
+        } finally {
+          isSubmitting = false;
+          setButtonSending(returnSubmitBtn, false, "送出回饋");
+        }
+      });
+
+      // 按鈕與頁籤導航
+      document.getElementById("btn-enter-arrival").addEventListener("click", () => showView("arrival"));
+      document.getElementById("btn-enter-return").addEventListener("click", () => showView("return"));
+      document.getElementById("btn-success-home").addEventListener("click", () => showView("home"));
+      document.getElementById("btn-success-switch").addEventListener("click", () => showView("return"));
+
+      document.querySelectorAll("[data-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          showView(btn.getAttribute("data-nav"));
+        });
+      });
+
+      // 支援 #arrival 與 #return 直達連結
+      const initialHash = window.location.hash.replace("#", "").toLowerCase();
+      if (initialHash === "arrival" || initialHash === "return") {
+        showView(initialHash, false);
+      }
+    })();
+  </script>
+</body>
+</html>
